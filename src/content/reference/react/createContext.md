@@ -64,7 +64,11 @@ function App() {
 
 <Note>
 
+<<<<<<< HEAD
 Starting in React 19, you can render `<SomeContext>` as a provider. 
+=======
+Starting in React 19, you can render `<SomeContext>` as a provider.
+>>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 In older versions of React, use `<SomeContext.Provider>`.
 
