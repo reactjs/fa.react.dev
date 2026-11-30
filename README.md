@@ -7,11 +7,17 @@
   علاقه‌مند هستید. پس خوش‌ آمدید!
 </p>
 
+<<<<<<< HEAD
 <p dir="rtl">
   این مخزن کد (repo) با هدف توسعه اسناد ری‌اکت به زبان فارسی، از
   <a href="https://github.com/reactjs/react.dev">reactjs/react.dev</a>
   انشعاب (fork) گرفته‌است و پیوسته با نسخه اصلی همگام‌سازی می‌شود.
 </p>
+=======
+React is a project of the [React Foundation](https://react.foundation/), hosted by the [Linux Foundation](https://www.linuxfoundation.org/).
+
+## Getting started
+>>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 <p dir="rtl">
   نسخه فارسی اسناد ری‌اکت را در
@@ -21,7 +27,15 @@
   ببینید.
 </p>
 
+<<<<<<< HEAD
 <h2 dir="rtl">چگونه مشارکت کنم؟</h2>
+=======
+1. Git
+1. Node: v24 or greater
+1. Yarn Classic: See [Yarn website for installation instructions](https://classic.yarnpkg.com/en/docs/install/)
+1. A fork of the repo (for any contributions)
+1. A clone of the [react.dev repo](https://github.com/reactjs/react.dev) on your local machine
+>>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 <p dir="rtl">پیشنهاد می‌شود به‌ترتیب از لینک‌های زیر شروع کنید:</p>
 <ul dir="rtl">
@@ -47,7 +61,13 @@
   </li>
 </ul>
 
+<<<<<<< HEAD
 <h2 dir="rtl">دریافت کد</h2>
+=======
+1. `cd react.dev` to go into the project root
+2. `git remote add my-fork-name https://github.com/YOUR_USERNAME/react.dev.git` to add your fork as a remote. Replace `YOUR_USERNAME` with your GitHub username. You only need to do this once.
+3. `yarn` to install the website's npm dependencies
+>>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 <h3 dir="rtl">پیش‌نیازها</h3>
 
@@ -81,7 +101,15 @@ https://github.com/reactjs/fa.react.dev
 git clone https://github.com/reactjs/fa.react.dev.git
 ```
 
+<<<<<<< HEAD
 # ۳. به شاخه اصلی پروژه بروید
+=======
+1. Follow the ["Running locally"](#running-locally) instructions
+1. Save the files and check in the browser
+  1. Changes to React components in `src` will hot-reload
+  1. Changes to markdown files in `src/content` will hot-reload
+  1. If working with plugins, you may need to remove the `node_modules/.cache/react-docs-mdx` directory and restart the server
+>>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 ```bash
 cd fa.react.dev
@@ -97,9 +125,13 @@ yarn
 
 # سرور توسعه با قابلیت بارگذاری خودکار را اجرا کنید (قدرت گرفته از Gatsby)
 
+<<<<<<< HEAD
 ```bash
 yarn dev
 ```
+=======
+If you are interested in translating `react.dev`, please see the current translation efforts [here](https://react.dev/community/translations).
+>>>>>>> 15653c0f9b95d6c4845e614e5bcc94c7ee2128f6
 
 <p dir="rtl">
   حالا آدرس <a href="http://localhost:3000">http://localhost:3000</a> را در
