@@ -17,7 +17,11 @@ title: راه‌اندازی
 
 ## ابزارهای توسعه ری‌اکت {/*react-developer-tools*/}
 
+<<<<<<< HEAD
 ابزارهای توسعه ری‌اکت یک افزونه مرورگر است که می‌تواند کامپوننت‌های ری‌اکت را بررسی کند، props و state را ویرایش کند و مشکلات عملکردی را شناسایی کند. برای نصب آن [اینجا](/learn/react-developer-tools) را ببینید.
+=======
+React Developer Tools is a browser extension that can inspect React components, edit props and state, and identify performance problems. Learn how to install it [here](/learn/react-developer-tools).
+>>>>>>> db4c455c987537e4f28a0ac10aa79f81e7756f05
 
 ## کامپایلر ری‌اکت {/*react-compiler*/}
 

@@ -311,7 +311,11 @@ async function buildContributorMap() {
 async function fetchErrorCodes() {
   try {
     const response = await fetch(
+<<<<<<< HEAD
       'https://raw.githubusercontent.com/facebook/react/main/scripts/error-codes/codes.json'
+=======
+      'https://raw.githubusercontent.com/react/react/main/scripts/error-codes/codes.json'
+>>>>>>> db4c455c987537e4f28a0ac10aa79f81e7756f05
     );
     if (!response.ok) {
       throw new Error(`Failed to fetch error codes: ${response.status}`);
