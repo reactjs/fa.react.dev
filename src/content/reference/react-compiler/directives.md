@@ -195,4 +195,8 @@ For specific issues with directives, see the troubleshooting sections in:
 
 * [`compilationMode`](/reference/react-compiler/compilationMode) - Configure how the compiler chooses what to optimize
 * [`Configuration`](/reference/react-compiler/configuration) - Full compiler configuration options
+<<<<<<< HEAD
 * [React Compiler documentation](https://react.dev/learn/react-compiler) - Getting started guide
+=======
+* [React Compiler documentation](/learn/react-compiler) - Getting started guide
+>>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
