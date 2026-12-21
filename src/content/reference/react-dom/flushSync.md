@@ -196,7 +196,11 @@ useEffect(() => {
 }, []);
 ```
 
+<<<<<<< HEAD
 This will allow the current render to finish and schedule another syncronous render to flush the updates.
+=======
+This will allow the current render to finish and schedule another synchronous render to flush the updates.
+>>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 <Pitfall>
 
