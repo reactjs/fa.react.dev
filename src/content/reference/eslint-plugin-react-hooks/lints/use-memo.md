@@ -4,7 +4,11 @@ title: use-memo
 
 <Intro>
 
+<<<<<<< HEAD
 Validates usage of the `useMemo` hook without a return value. See [`useMemo` docs](/reference/react/useMemo) for more information.
+=======
+Validates that the `useMemo` hook is used with a return value. See [`useMemo` docs](/reference/react/useMemo) for more information.
+>>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 </Intro>
 
@@ -79,7 +83,11 @@ function Component({user}) {
 }
 ```
 
+<<<<<<< HEAD
 If the side effect sychronizes React state with some external state (or vice versa), use `useEffect`:
+=======
+If the side effect synchronizes React state with some external state (or vice versa), use `useEffect`:
+>>>>>>> 3d9862bce9612a3aefb110d6e1f623e907e8bce2
 
 ```js
 // ✅ Good: Synchronization in useEffect
