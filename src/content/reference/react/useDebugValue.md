@@ -4,7 +4,7 @@ title: useDebugValue
 
 <Intro>
 
-`useDebugValue` is a React Hook that lets you add a label to a custom Hook in [React DevTools.](/learn/react-developer-tools)
+`useDebugValue` یک هوک ری‌اکت است که به شما امکان می‌دهد در [React DevTools](/learn/react-developer-tools) به یک هوک سفارشی برچسب اضافه کنید.
 
 ```js
 useDebugValue(value, format?)
@@ -16,11 +16,11 @@ useDebugValue(value, format?)
 
 ---
 
-## Reference {/*reference*/}
+## مرجع {/*reference*/}
 
 ### `useDebugValue(value, format?)` {/*usedebugvalue*/}
 
-Call `useDebugValue` at the top level of your [custom Hook](/learn/reusing-logic-with-custom-hooks) to display a readable debug value:
+`useDebugValue` را در سطح بالای [هوک سفارشی](/learn/reusing-logic-with-custom-hooks) خود فراخوانی کنید تا یک مقدار اشکال‌زدایی خوانا نمایش داده شود:
 
 ```js
 import { useDebugValue } from 'react';
@@ -32,22 +32,24 @@ function useOnlineStatus() {
 }
 ```
 
-[See more examples below.](#usage)
+[مثال‌های بیشتر را در ادامه ببینید.](#usage)
 
-#### Parameters {/*parameters*/}
+#### پارامترها {/*parameters*/}
 
-* `value`: The value you want to display in React DevTools. It can have any type.
-* **optional** `format`: A formatting function. When the component is inspected, React DevTools will call the formatting function with the `value` as the argument, and then display the returned formatted value (which may have any type). If you don't specify the formatting function, the original `value` itself will be displayed.
+* `value`: مقداری که می‌خواهید در React DevTools نمایش دهید. می‌تواند از هر نوعی باشد.
+* **اختیاری** `format`: یک تابع قالب‌بندی. وقتی کامپوننت بررسی می‌شود، React DevTools این تابع را با `value` به‌عنوان آرگومان فراخوانی می‌کند و سپس مقدار قالب‌بندی‌شده‌ی بازگشتی را نمایش می‌دهد. اگر این تابع را مشخص نکنید، خود مقدار اصلی نمایش داده می‌شود.
 
-#### Returns {/*returns*/}
+#### مقدار بازگشتی {/*returns*/}
 
-`useDebugValue` does not return anything.
+`useDebugValue` چیزی برنمی‌گرداند.
 
-## Usage {/*usage*/}
+---
 
-### Adding a label to a custom Hook {/*adding-a-label-to-a-custom-hook*/}
+## کاربرد {/*usage*/}
 
-Call `useDebugValue` at the top level of your [custom Hook](/learn/reusing-logic-with-custom-hooks) to display a readable <CodeStep step={1}>debug value</CodeStep> for [React DevTools.](/learn/react-developer-tools)
+### افزودن برچسب به یک هوک سفارشی {/*adding-a-label-to-a-custom-hook*/}
+
+`useDebugValue` را در سطح بالای [هوک سفارشی](/learn/reusing-logic-with-custom-hooks) خود فراخوانی کنید تا یک مقدار اشکال‌زدایی خوانا برای React DevTools نمایش داده شود:
 
 ```js [[1, 5, "isOnline ? 'Online' : 'Offline'"]]
 import { useDebugValue } from 'react';
@@ -59,11 +61,11 @@ function useOnlineStatus() {
 }
 ```
 
-This gives components calling `useOnlineStatus` a label like `OnlineStatus: "Online"` when you inspect them:
+این کار باعث می‌شود کامپوننت‌هایی که `useOnlineStatus` را فراخوانی می‌کنند، وقتی آن‌ها را بررسی می‌کنید برچسبی مانند `OnlineStatus: "Online"` داشته باشند:
 
-![A screenshot of React DevTools showing the debug value](/images/docs/react-devtools-usedebugvalue.png)
+![اسکرین‌شاتی از React DevTools که مقدار اشکال‌زدایی را نشان می‌دهد](/images/docs/react-devtools-usedebugvalue.png)
 
-Without the `useDebugValue` call, only the underlying data (in this example, `true`) would be displayed.
+بدون فراخوانی `useDebugValue`، فقط داده‌ی زیربنایی (در این مثال، `true`) نمایش داده می‌شد.
 
 <Sandpack>
 
@@ -103,20 +105,20 @@ function subscribe(callback) {
 
 <Note>
 
-Don't add debug values to every custom Hook. It's most valuable for custom Hooks that are part of shared libraries and that have a complex internal data structure that's difficult to inspect.
+به هر هوک سفارشی مقدار اشکال‌زدایی اضافه نکنید. این کار بیشتر برای هوک‌های سفارشی‌ای ارزشمند است که بخشی از کتابخانه‌های مشترک هستند و ساختار داده‌ی داخلی پیچیده‌ای دارند که بررسی آن دشوار است.
 
 </Note>
 
 ---
 
-### Deferring formatting of a debug value {/*deferring-formatting-of-a-debug-value*/}
+### به تعویق انداختن قالب‌بندی یک مقدار اشکال‌زدایی {/*deferring-formatting-of-a-debug-value*/}
 
-You can also pass a formatting function as the second argument to `useDebugValue`:
+همچنین می‌توانید یک تابع قالب‌بندی را به‌عنوان آرگومان دوم به `useDebugValue` بدهید:
 
 ```js [[1, 1, "date", 18], [2, 1, "date.toDateString()"]]
 useDebugValue(date, date => date.toDateString());
 ```
 
-Your formatting function will receive the <CodeStep step={1}>debug value</CodeStep> as a parameter and should return a <CodeStep step={2}>formatted display value</CodeStep>. When your component is inspected, React DevTools will call this function and display its result.
+تابع قالب‌بندی شما <CodeStep step={1}>مقدار اشکال‌زدایی</CodeStep> را به‌عنوان پارامتر دریافت می‌کند و باید یک <CodeStep step={2}>مقدار نمایشی قالب‌بندی‌شده</CodeStep> برگرداند. وقتی کامپوننت شما بررسی می‌شود، React DevTools این تابع را فراخوانی می‌کند و نتیجه‌اش را نمایش می‌دهد.
 
-This lets you avoid running potentially expensive formatting logic unless the component is actually inspected. For example, if `date` is a Date value, this avoids calling `toDateString()` on it for every render.
+این کار به شما امکان می‌دهد از اجرای منطق قالب‌بندیِ بالقوه پرهزینه جلوگیری کنید، مگر این‌که کامپوننت واقعاً در حال بررسی باشد. برای مثال، اگر `date` یک مقدار Date باشد، این کار از فراخوانی `toDateString()` روی آن در هر رندر جلوگیری می‌کند.
