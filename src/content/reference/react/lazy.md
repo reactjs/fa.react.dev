@@ -4,7 +4,7 @@ title: lazy
 
 <Intro>
 
-`lazy` lets you defer loading component's code until it is rendered for the first time.
+`lazy` به شما اجازه می‌دهد بارگذاری کد کامپوننت را تا زمانی که برای اولین بار رندر می‌شود به تعویق بیندازید.
 
 ```js
 const SomeComponent = lazy(load)
@@ -16,11 +16,11 @@ const SomeComponent = lazy(load)
 
 ---
 
-## Reference {/*reference*/}
+## مرجع {/*reference*/}
 
 ### `lazy(load)` {/*lazy*/}
 
-Call `lazy` outside your components to declare a lazy-loaded React component:
+`lazy` را بیرون از کامپوننت‌هایتان صدا بزنید تا یک کامپوننت React با بارگذاری تنبل (lazy-loaded) تعریف کنید:
 
 ```js
 import { lazy } from 'react';
@@ -28,41 +28,41 @@ import { lazy } from 'react';
 const MarkdownPreview = lazy(() => import('./MarkdownPreview.js'));
 ```
 
-[See more examples below.](#usage)
+[مثال‌های بیشتری را در ادامه ببینید.](#usage)
 
-#### Parameters {/*parameters*/}
+#### پارامترها {/*parameters*/}
 
-* `load`: A function that returns a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) or another *thenable* (a Promise-like object with a `then` method). React will not call `load` until the first time you attempt to render the returned component. After React first calls `load`, it will wait for it to resolve, and then render the resolved value's `.default` as a React component. Both the returned Promise and the Promise's resolved value will be cached, so React will not call `load` more than once. If the Promise rejects, React will `throw` the rejection reason for the nearest Error Boundary to handle.
+* `load`: تابعی که یک [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) یا یک *thenable* دیگر (آبجکتی شبیه Promise که متد `then` دارد) برمی‌گرداند. React تابع `load` را تا اولین باری که تلاش می‌کنید کامپوننت برگشتی را رندر کنید صدا نمی‌زند. بعد از اینکه React برای اولین بار `load` را صدا زد، منتظر resolve شدن آن می‌ماند و سپس `.default` مقدار resolveشده را به‌عنوان یک کامپوننت React رندر می‌کند. هم Promise برگشتی و هم مقدار resolveشده‌ی آن کش می‌شوند، پس React تابع `load` را بیش از یک بار صدا نمی‌زند. اگر Promise رد (reject) شود، React دلیل رد شدن را `throw` می‌کند تا نزدیک‌ترین Error Boundary آن را مدیریت کند.
 
-#### Returns {/*returns*/}
+#### مقدار برگشتی {/*returns*/}
 
-`lazy` returns a React component you can render in your tree. While the code for the lazy component is still loading, attempting to render it will *suspend.* Use [`<Suspense>`](/reference/react/Suspense) to display a loading indicator while it's loading.
-
----
-
-### `load` function {/*load*/}
-
-#### Parameters {/*load-parameters*/}
-
-`load` receives no parameters.
-
-#### Returns {/*load-returns*/}
-
-You need to return a [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) or some other *thenable* (a Promise-like object with a `then` method). It needs to eventually resolve to an object whose `.default` property is a valid React component type, such as a function, [`memo`](/reference/react/memo), or a [`forwardRef`](/reference/react/forwardRef) component.
+`lazy` یک کامپوننت React برمی‌گرداند که می‌توانید در درخت خود رندر کنید. تا زمانی که کد کامپوننت lazy هنوز در حال بارگذاری است، تلاش برای رندر آن باعث *suspend* شدن می‌شود. از [`<Suspense>`](/reference/react/Suspense) استفاده کنید تا در حین بارگذاری، یک نشانگر بارگذاری نمایش داده شود.
 
 ---
 
-## Usage {/*usage*/}
+### تابع `load` {/*load*/}
 
-### Lazy-loading components with Suspense {/*suspense-for-code-splitting*/}
+#### پارامترها {/*load-parameters*/}
 
-Usually, you import components with the static [`import`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import) declaration:
+`load` هیچ پارامتری دریافت نمی‌کند.
+
+#### مقدار برگشتی {/*load-returns*/}
+
+باید یک [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) یا یک *thenable* دیگر (آبجکتی شبیه Promise که متد `then` دارد) برگردانید. این مقدار باید در نهایت به آبجکتی resolve شود که ویژگی `.default` آن یک نوع کامپوننت معتبر React باشد، مثل یک تابع، کامپوننت [`memo`](/reference/react/memo) یا کامپوننت [`forwardRef`](/reference/react/forwardRef).
+
+---
+
+## کاربرد {/*usage*/}
+
+### بارگذاری تنبل کامپوننت‌ها با Suspense {/*suspense-for-code-splitting*/}
+
+معمولاً کامپوننت‌ها را با دستور ایستای [`import`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import) وارد می‌کنید:
 
 ```js
 import MarkdownPreview from './MarkdownPreview.js';
 ```
 
-To defer loading this component's code until it's rendered for the first time, replace this import with:
+برای به تعویق انداختن بارگذاری کد این کامپوننت تا اولین رندر آن، این import را با کد زیر جایگزین کنید:
 
 ```js
 import { lazy } from 'react';
@@ -70,9 +70,9 @@ import { lazy } from 'react';
 const MarkdownPreview = lazy(() => import('./MarkdownPreview.js'));
 ```
 
-This code relies on [dynamic `import()`,](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import) which might require support from your bundler or framework. Using this pattern requires that the lazy component you're importing was exported as the `default` export.
+این کد به [`import()` پویا](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/import) متکی است که ممکن است به پشتیبانی bundler یا فریم‌ورک شما نیاز داشته باشد. استفاده از این الگو مستلزم آن است که کامپوننت lazy که وارد می‌کنید با export پیش‌فرض (`default`) صادر شده باشد.
 
-Now that your component's code loads on demand, you also need to specify what should be displayed while it is loading. You can do this by wrapping the lazy component or any of its parents into a [`<Suspense>`](/reference/react/Suspense) boundary:
+حالا که کد کامپوننت شما هنگام نیاز بارگذاری می‌شود، باید مشخص کنید در حین بارگذاری چه چیزی نمایش داده شود. برای این کار می‌توانید کامپوننت lazy یا هر یک از والدهای آن را داخل یک مرز [`<Suspense>`](/reference/react/Suspense) قرار دهید:
 
 ```js {1,4}
 <Suspense fallback={<Loading />}>
@@ -81,7 +81,7 @@ Now that your component's code loads on demand, you also need to specify what sh
 </Suspense>
 ```
 
-In this example, the code for `MarkdownPreview` won't be loaded until you attempt to render it. If `MarkdownPreview` hasn't loaded yet, `Loading` will be shown in its place. Try ticking the checkbox:
+در این مثال، کد `MarkdownPreview` تا زمانی که تلاش نکنید آن را رندر کنید بارگذاری نمی‌شود. اگر `MarkdownPreview` هنوز بارگذاری نشده باشد، `Loading` به جای آن نمایش داده می‌شود. تیک چک‌باکس را بزنید و امتحان کنید:
 
 <Sandpack>
 
@@ -175,17 +175,17 @@ body {
 
 </Sandpack>
 
-This demo loads with an artificial delay. The next time you untick and tick the checkbox, `Preview` will be cached, so there will be no loading state. To see the loading state again, click "Reset" on the sandbox.
+این دمو با یک تأخیر مصنوعی بارگذاری می‌شود. دفعه‌ی بعد که تیک چک‌باکس را بردارید و دوباره بزنید، `Preview` کش شده است و حالت بارگذاری وجود نخواهد داشت. برای دیدن دوباره‌ی حالت بارگذاری، روی «Reset» در سندباکس کلیک کنید.
 
-[Learn more about managing loading states with Suspense.](/reference/react/Suspense)
+[درباره‌ی مدیریت حالت‌های بارگذاری با Suspense بیشتر بدانید.](/reference/react/Suspense)
 
 ---
 
-## Troubleshooting {/*troubleshooting*/}
+## عیب‌یابی {/*troubleshooting*/}
 
-### My `lazy` component's state gets reset unexpectedly {/*my-lazy-components-state-gets-reset-unexpectedly*/}
+### state کامپوننت `lazy` من به‌طور غیرمنتظره ریست می‌شود {/*my-lazy-components-state-gets-reset-unexpectedly*/}
 
-Do not declare `lazy` components *inside* other components:
+کامپوننت‌های `lazy` را *داخل* کامپوننت‌های دیگر تعریف نکنید:
 
 ```js {4-5}
 import { lazy } from 'react';
@@ -197,7 +197,7 @@ function Editor() {
 }
 ```
 
-Instead, always declare them at the top level of your module:
+در عوض، همیشه آن‌ها را در سطح بالای ماژول خود تعریف کنید:
 
 ```js {3-4}
 import { lazy } from 'react';
